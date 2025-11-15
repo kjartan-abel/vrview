@@ -1,0 +1,171 @@
+{
+  "missionId": "skyggearkivet_1944",
+  "title": {
+    "no": "Skyggearkivet",
+    "en": "The Shadow Archive"
+  },
+  "description": {
+    "no": "Moss, 1944. Gestapos hemmelige arkiv over motstandsfolk må reddes før tyskerne oppdager at det er kompromittert. En farlig operasjon i hjertet av okkupert Norge.",
+    "en": "Moss, 1944. The Gestapo's secret archive of resistance members must be saved before the Germans discover it's been compromised. A dangerous operation in the heart of occupied Norway."
+  },
+  "tags": ["Moss", "sabotasje", "arkiv", "1944"],
+  "audience": ["family", "youth"],
+  "modes": ["standard"],
+  "backgroundLoop": "radio_bg_3.mp3",
+  "estimatedBaseDurationSeconds": 360,
+  "transmissionSequence": [
+    {
+      "type": "audio_and_text",
+      "stepId": "intro",
+      "audio_no": null,
+      "audio_en": null,
+      "text": {
+        "no": "Hører du meg? Bra. Dette er alvorlig. Vi har fått tak i Gestapos hemmelige arkiv – lister over alle de kjenner til i motstanden. Hvis vi ikke får det ut nå, er hundrevis av liv i fare.",
+        "en": "Do you hear me? Good. This is serious. We've obtained the Gestapo's secret archive – lists of everyone they know in the resistance. If we don't get it out now, hundreds of lives are at risk."
+      },
+      "durationSeconds": 12.0
+    },
+    {
+      "type": "audio_and_text",
+      "stepId": "situation",
+      "audio_no": null,
+      "audio_en": null,
+      "text": {
+        "no": "Arkivet er gjemt i kjelleren på Tukthuset. Vi har en mann på innsiden, men han trenger din hjelp til å koordinere. Send bekreftelse – morse-kode for 'E'. Det er bare ett dit.",
+        "en": "The archive is hidden in the basement of the prison. We have a man on the inside, but he needs your help to coordinate. Send confirmation – morse code for 'E'. That's just one dit."
+      },
+      "durationSeconds": 10.0
+    },
+    {
+      "type": "morse_task",
+      "stepId": "send_e",
+      "targetCode": ".",
+      "instructionText": {
+        "no": "Send 'E' – ett kort dit",
+        "en": "Send 'E' – one short dit"
+      },
+      "riskIncrement": 8,
+      "allowedChars": [".", "-"],
+      "maxAttempts": 3,
+      "errorFeedback": {
+        "no": [
+          "Bare ett kort signal. Prøv igjen.",
+          "E er det enkleste – bare dit. En kort press."
+        ],
+        "en": [
+          "Just one short signal. Try again.",
+          "E is the simplest – just dit. One short press."
+        ]
+      }
+    },
+    {
+      "type": "audio_and_text",
+      "stepId": "extraction_plan",
+      "audio_no": null,
+      "audio_en": null,
+      "text": {
+        "no": "Mottatt. Han går ned nå. Vi har fem minutter før neste vaktpatrulje. Arkivet veier 15 kilo – tre store bunker med dokumenter. Han trenger hjelp ved bakdøren.",
+        "en": "Received. He's going down now. We have five minutes before the next guard patrol. The archive weighs 15 kilos – three large bundles of documents. He needs help at the back door."
+      },
+      "durationSeconds": 10.0
+    },
+    {
+      "type": "morse_task",
+      "stepId": "send_sos",
+      "targetCode": "... --- ...",
+      "instructionText": {
+        "no": "Send nødsignal til ekstraksjonsteam: SOS",
+        "en": "Send emergency signal to extraction team: SOS"
+      },
+      "riskIncrement": 15,
+      "allowedChars": [".", "-"],
+      "maxAttempts": 3,
+      "errorFeedback": {
+        "no": [
+          "Feil! SOS er tre korte, tre lange, tre korte. Liv står på spill!",
+          "Ikke riktig. Husk opplæringen: dit dit dit, dah dah dah, dit dit dit."
+        ],
+        "en": [
+          "Wrong! SOS is three short, three long, three short. Lives are at stake!",
+          "Incorrect. Remember training: dit dit dit, dah dah dah, dit dit dit."
+        ]
+      }
+    },
+    {
+      "type": "audio_and_text",
+      "stepId": "close_call",
+      "audio_no": null,
+      "audio_en": null,
+      "text": {
+        "no": "Signal mottatt! Teamet er på vei... Vent. Jeg hører noe. Peilebilen er i området. De leter. Hold helt stille. Ikke send noe.",
+        "en": "Signal received! Team is on the way... Wait. I hear something. The direction-finding van is in the area. They're searching. Stay completely quiet. Don't transmit."
+      },
+      "durationSeconds": 10.0
+    },
+    {
+      "type": "audio_and_text",
+      "stepId": "tension",
+      "audio_no": null,
+      "audio_en": null,
+      "text": {
+        "no": "...",
+        "en": "..."
+      },
+      "durationSeconds": 5.0
+    },
+    {
+      "type": "audio_and_text",
+      "stepId": "all_clear",
+      "audio_no": null,
+      "audio_en": null,
+      "text": {
+        "no": "De kjørte videre. Vi har klart det. Arkivet er ute. Hundrevis av navn – hundrevis av liv – er nå trygge. Bra jobbet.",
+        "en": "They drove past. We made it. The archive is out. Hundreds of names – hundreds of lives – are now safe. Well done."
+      },
+      "durationSeconds": 10.0
+    },
+    {
+      "type": "mission_complete",
+      "stepId": "complete",
+      "audio_no": null,
+      "audio_en": null,
+      "text": {
+        "no": "Oppdrag fullført. Skyggearkivet er trygt – enn så lenge. Men krigen er ikke over. Vi trenger deg igjen.",
+        "en": "Mission complete. The shadow archive is safe – for now. But the war isn't over. We'll need you again."
+      },
+      "durationSeconds": 8.0
+    }
+  ],
+  "timingSettings": {
+    "emaAlpha": 0.3,
+    "errorTolerancePercent": 35,
+    "maxTaskErrorsBeforeCooldown": 3,
+    "cooldownDurationSeconds": 15
+  },
+  "feedback": {
+    "warning": {
+      "audio_no": null,
+      "audio_en": null,
+      "text": {
+        "no": "Forsiktig! Det er mye aktivitet på linjen. Tyskerne lytter.",
+        "en": "Careful! There's a lot of activity on the line. The Germans are listening."
+      }
+    },
+    "failure": {
+      "audio_no": null,
+      "audio_en": null,
+      "text": {
+        "no": "Peilebilen har låst seg på signalet vårt! Kutt sending! Hold helt stille!",
+        "en": "The direction-finding van has locked onto our signal! Cut transmission! Stay completely silent!"
+      }
+    },
+    "recovery": {
+      "audio_no": null,
+      "audio_en": null,
+      "text": {
+        "no": "Vi har ristet dem av oss. Klar til å fortsette. Men vær forsiktig.",
+        "en": "We've shaken them off. Ready to continue. But be careful."
+      }
+    }
+  }
+}

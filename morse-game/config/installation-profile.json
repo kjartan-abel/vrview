@@ -1,0 +1,31 @@
+{
+  "installationId": "online_default",
+  "museumName": "Online",
+  "kioskMode": false,
+  "defaultLanguage": "no",
+  "defaultMode": "standard",
+  "availableModes": ["standard", "school"],
+  "missionIds": "ALL",
+  "comments": [
+    "This is the default profile for online/web use.",
+    "For museum installations, create a copy with:",
+    "  - kioskMode: true",
+    "  - specific missionIds array",
+    "  - unique installationId (e.g., 'moss_industrimuseum')",
+    "",
+    "Example for kiosk:",
+    "{",
+    "  \"installationId\": \"moss_industrimuseum\",",
+    "  \"museumName\": \"Moss by- og industrimuseum\",",
+    "  \"kioskMode\": true,",
+    "  \"defaultLanguage\": \"no\",",
+    "  \"defaultMode\": \"standard\",",
+    "  \"availableModes\": [\"standard\"],",
+    "  \"missionIds\": [",
+    "    \"tutorial\",",
+    "    \"skyggearkivet_1944\",",
+    "    \"slepebataksjonen_1945\"",
+    "  ]",
+    "}"
+  ]
+}

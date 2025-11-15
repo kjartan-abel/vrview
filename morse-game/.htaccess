@@ -1,0 +1,83 @@
+# WWII Morse Radio Game - Apache Configuration
+
+# Enable rewrite engine
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+</IfModule>
+
+# Compression
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE application/json
+</IfModule>
+
+# Browser caching for static assets
+<IfModule mod_expires.c>
+    ExpiresActive On
+
+    # Images
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/gif "access plus 1 month"
+
+    # Audio
+    ExpiresByType audio/mpeg "access plus 1 month"
+    ExpiresByType audio/mp3 "access plus 1 month"
+
+    # CSS and JavaScript
+    ExpiresByType text/css "access plus 1 week"
+    ExpiresByType application/javascript "access plus 1 week"
+
+    # Config files - no caching
+    ExpiresByType application/json "access plus 0 seconds"
+</IfModule>
+
+# MIME types
+<IfModule mod_mime.c>
+    AddType application/javascript .js
+    AddType text/css .css
+    AddType application/json .json
+    AddType audio/mpeg .mp3
+</IfModule>
+
+# Security headers
+<IfModule mod_headers.c>
+    # Prevent clickjacking
+    Header set X-Frame-Options "SAMEORIGIN"
+
+    # XSS protection
+    Header set X-XSS-Protection "1; mode=block"
+
+    # Content type sniffing prevention
+    Header set X-Content-Type-Options "nosniff"
+
+    # Referrer policy
+    Header set Referrer-Policy "no-referrer-when-downgrade"
+</IfModule>
+
+# Protect config files from direct access
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Protect log files
+<FilesMatch "health_log\.txt">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Directory listing disabled
+Options -Indexes
+
+# PHP settings
+<IfModule mod_php7.c>
+    php_value upload_max_filesize 2M
+    php_value post_max_size 2M
+</IfModule>
+
+# Error documents (optional)
+# ErrorDocument 404 /morse-game/index.html
+# ErrorDocument 500 /morse-game/index.html

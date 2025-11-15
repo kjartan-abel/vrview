@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WWII Morse Radio Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Health Check / Loading Screen -->
+    <div id="health-screen" class="screen active">
+        <div class="health-container">
+            <h1 id="health-title">Checking system...</h1>
+            <div class="health-status" id="health-status"></div>
+            <div class="spinner"></div>
+        </div>
+    </div>
+
+    <!-- Lockout Screen -->
+    <div id="lockout-screen" class="screen">
+        <div class="lockout-container">
+            <h1 id="lockout-title">Linjen er stengt</h1>
+            <p id="lockout-message">The line is temporarily closed. Please try again later.</p>
+            <div class="lockout-timer" id="lockout-timer">5:00</div>
+        </div>
+    </div>
+
+    <!-- Mission Board (Web Mode) -->
+    <div id="mission-board" class="screen">
+        <div class="board-header">
+            <h1 id="board-title">Velg oppdrag</h1>
+            <div class="board-controls">
+                <div id="mode-indicator" class="mode-indicator"></div>
+                <button id="lang-toggle" class="lang-toggle">English</button>
+            </div>
+        </div>
+        <div class="mission-grid" id="mission-grid">
+            <!-- Mission cards will be populated by JS -->
+        </div>
+    </div>
+
+    <!-- In-Mission Radio Interface -->
+    <div id="radio-interface" class="screen">
+        <!-- Radio Background -->
+        <div class="radio-container">
+            <!-- Top: Mission Info -->
+            <div class="mission-header">
+                <h2 id="mission-title" class="mission-title"></h2>
+                <button id="abort-mission" class="abort-button">✕</button>
+            </div>
+
+            <!-- Text Display Panel -->
+            <div class="text-panel">
+                <div id="narrative-text" class="narrative-text"></div>
+                <div id="instruction-text" class="instruction-text"></div>
+            </div>
+
+            <!-- VU Meter (Peiling Risk) -->
+            <div class="vu-meter-container">
+                <div class="vu-meter">
+                    <div class="vu-meter-face">
+                        <canvas id="vu-canvas" width="300" height="150"></canvas>
+                        <div class="vu-needle" id="vu-needle"></div>
+                    </div>
+                    <div class="vu-label" id="vu-label">Peilebil-risiko</div>
+                    <div class="vu-zones">
+                        <span class="zone-safe" id="zone-safe">Trygt</span>
+                        <span class="zone-warning" id="zone-warning">Forsiktig</span>
+                        <span class="zone-danger" id="zone-danger">Fare</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Indicator Lamps -->
+            <div class="lamps-container">
+                <div class="lamp tx-lamp">
+                    <div class="lamp-bulb" id="tx-lamp"></div>
+                    <div class="lamp-label" id="tx-label">SENDER</div>
+                </div>
+                <div class="lamp dot-lamp">
+                    <div class="lamp-bulb" id="dot-lamp"></div>
+                    <div class="lamp-label" id="dot-label">KORT</div>
+                </div>
+                <div class="lamp dash-lamp">
+                    <div class="lamp-bulb" id="dash-lamp"></div>
+                    <div class="lamp-label" id="dash-label">LANG</div>
+                </div>
+            </div>
+
+            <!-- Morse Key (Web Mode) -->
+            <div class="morse-key-container">
+                <button id="morse-key" class="morse-key">
+                    <div class="key-label" id="key-label">MORSE-NØKKEL</div>
+                    <div class="key-hint" id="key-hint">Hold inne / Trykk Space</div>
+                </button>
+            </div>
+
+            <!-- Power Button (Web Mode) -->
+            <div class="power-controls">
+                <button id="power-button" class="power-button" data-state="off">
+                    <span id="power-label">Åpne bilde / Slå på</span>
+                </button>
+            </div>
+
+            <!-- Mission Status -->
+            <div class="status-bar">
+                <div id="mission-status" class="mission-status"></div>
+                <div id="cooldown-timer" class="cooldown-timer"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Free Play Mode -->
+    <div id="freeplay-interface" class="screen">
+        <div class="freeplay-container">
+            <div class="freeplay-header">
+                <h2 id="freeplay-title">Fri trening</h2>
+                <button id="freeplay-exit" class="abort-button">✕</button>
+            </div>
+
+            <div class="freeplay-instructions" id="freeplay-instructions">
+                Øv på morse-sending. Dine meldinger vises nedenfor.
+            </div>
+
+            <!-- Same lamp indicators as mission mode -->
+            <div class="lamps-container">
+                <div class="lamp tx-lamp">
+                    <div class="lamp-bulb" id="freeplay-tx-lamp"></div>
+                    <div class="lamp-label">SENDER</div>
+                </div>
+                <div class="lamp dot-lamp">
+                    <div class="lamp-bulb" id="freeplay-dot-lamp"></div>
+                    <div class="lamp-label">KORT</div>
+                </div>
+                <div class="lamp dash-lamp">
+                    <div class="lamp-bulb" id="freeplay-dash-lamp"></div>
+                    <div class="lamp-label">LANG</div>
+                </div>
+            </div>
+
+            <div class="freeplay-output">
+                <div class="output-label" id="output-label">Du sendte:</div>
+                <div class="morse-output" id="morse-output"></div>
+                <div class="decoded-output" id="decoded-output"></div>
+            </div>
+
+            <div class="freeplay-suggestions">
+                <div class="suggestion-label" id="suggestion-label">Prøv å sende:</div>
+                <div class="suggestions" id="suggestions"></div>
+            </div>
+
+            <div class="morse-key-container">
+                <button id="freeplay-morse-key" class="morse-key">
+                    <div class="key-label">MORSE-NØKKEL</div>
+                    <div class="key-hint">Hold inne / Trykk Space</div>
+                </button>
+            </div>
+
+            <button id="freeplay-clear" class="clear-button">Tøm</button>
+        </div>
+    </div>
+
+    <!-- Mission Complete/Abort Overlay -->
+    <div id="mission-complete-overlay" class="overlay">
+        <div class="overlay-content">
+            <h2 id="complete-title">Oppdrag fullført</h2>
+            <p id="complete-message"></p>
+            <button id="complete-continue" class="primary-button">Fortsett</button>
+        </div>
+    </div>
+
+    <!-- Mission Detail Panel (for mission board) -->
+    <div id="mission-detail" class="overlay">
+        <div class="detail-panel">
+            <button class="close-detail" id="close-detail">✕</button>
+            <div class="detail-content">
+                <img id="detail-image" class="detail-image" src="" alt="">
+                <h2 id="detail-title" class="detail-title"></h2>
+                <p id="detail-description" class="detail-description"></p>
+                <div class="detail-meta">
+                    <span id="detail-duration" class="detail-duration"></span>
+                    <div id="detail-tags" class="detail-tags"></div>
+                </div>
+                <button id="detail-start" class="primary-button">Start oppdrag</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio elements (for background loops, will be managed by Web Audio API) -->
+    <audio id="background-audio" loop style="display: none;"></audio>
+
+    <!-- Main Game Script -->
+    <script type="module" src="game.js"></script>
+</body>
+</html>

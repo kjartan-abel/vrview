@@ -1,0 +1,48 @@
+# WWII Morse Radio Game - Git Ignore
+
+# Log files
+health_log.txt
+*.log
+
+# Local configuration overrides
+config/*local*.json
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Editor files
+.vscode/
+.idea/
+*.sublime-*
+
+# Temporary files
+*.tmp
+*.temp
+
+# PHP session files
+*.sess
+
+# Backup files
+*.bak
+*.backup
+*.old
+
+# Compressed files (for deployment)
+*.tar.gz
+*.zip
+
+# Node modules (if using build tools)
+node_modules/
+package-lock.json
+
+# Build outputs (if minifying)
+*.min.js
+*.min.css
+
+# Local test files
+test-*.html
+debug-*.js

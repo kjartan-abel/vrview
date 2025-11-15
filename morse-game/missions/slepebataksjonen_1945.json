@@ -1,0 +1,193 @@
+{
+  "missionId": "slepebataksjonen_1945",
+  "title": {
+    "no": "Slepebåtaksjonen",
+    "en": "The Tugboat Operation"
+  },
+  "description": {
+    "no": "Oslo havn, mars 1945. En slepebåt lastet med sprengstoff skal sabotere en tysk transportkonvoi. Du må koordinere det avgjørende øyeblikket.",
+    "en": "Oslo harbor, March 1945. A tugboat loaded with explosives will sabotage a German transport convoy. You must coordinate the critical moment."
+  },
+  "tags": ["Oslo", "sabotasje", "1945", "slepebåt"],
+  "audience": ["family", "youth", "school"],
+  "modes": ["standard", "school"],
+  "backgroundLoop": "radio_bg_2.mp3",
+  "estimatedBaseDurationSeconds": 420,
+  "transmissionSequence": [
+    {
+      "type": "audio_and_text",
+      "stepId": "intro",
+      "audio_no": null,
+      "audio_en": null,
+      "text": {
+        "no": "Klar? Dette er stor aksjon. Vi har kapret en slepebåt i Oslo havn. Den er full av sprengstoff. Målet: en tysk transportkonvoi som frakter tungt utstyr til Østfronten.",
+        "en": "Ready? This is a big operation. We've seized a tugboat in Oslo harbor. It's full of explosives. Target: a German transport convoy carrying heavy equipment to the Eastern Front."
+      },
+      "durationSeconds": 12.0
+    },
+    {
+      "type": "audio_and_text",
+      "stepId": "briefing",
+      "audio_no": null,
+      "audio_en": null,
+      "text": {
+        "no": "Konvoien kommer om 15 minutter. Slepebåten må være i posisjon, men ikke for tidlig – havnevakten må ikke bli mistenksom. Du koordinerer timingen. Forstått?",
+        "en": "The convoy arrives in 15 minutes. The tugboat must be in position, but not too early – the harbor watch mustn't get suspicious. You're coordinating the timing. Understood?"
+      },
+      "durationSeconds": 10.0
+    },
+    {
+      "type": "morse_task",
+      "stepId": "confirm_t",
+      "targetCode": "-",
+      "instructionText": {
+        "no": "Send bekreftelse: 'T' (ett langt dah)",
+        "en": "Send confirmation: 'T' (one long dah)"
+      },
+      "riskIncrement": 10,
+      "allowedChars": [".", "-"],
+      "maxAttempts": 3,
+      "errorFeedback": {
+        "no": [
+          "T er ett langt signal – dah. Hold nede litt lengre.",
+          "Ikke riktig. Ett langt press for T."
+        ],
+        "en": [
+          "T is one long signal – dah. Hold down a bit longer.",
+          "Incorrect. One long press for T."
+        ]
+      }
+    },
+    {
+      "type": "audio_and_text",
+      "stepId": "update_1",
+      "audio_no": null,
+      "audio_en": null,
+      "text": {
+        "no": "Mottatt. Slepebåten beveger seg ut fra kaien. Kaptein Johansen styrer. Han er nervøs, men bestemt. Konvoien er synlig i det fjerne. Fire store lasteskip.",
+        "en": "Received. The tugboat is moving out from the dock. Captain Johansen is steering. He's nervous but determined. The convoy is visible in the distance. Four large cargo ships."
+      },
+      "durationSeconds": 10.0
+    },
+    {
+      "type": "audio_and_text",
+      "stepId": "tension_build",
+      "audio_no": null,
+      "audio_en": null,
+      "text": {
+        "no": "De kommer nærmere. Johansen posisjonerer båten som om han venter på oppdrag. Helt normalt. En tysk patruljebåt passerer – 50 meter unna. De ser på oss...",
+        "en": "They're getting closer. Johansen is positioning the boat as if waiting for work. Completely normal. A German patrol boat passes – 50 meters away. They're looking at us..."
+      },
+      "durationSeconds": 10.0
+    },
+    {
+      "type": "audio_and_text",
+      "stepId": "suspense",
+      "audio_no": null,
+      "audio_en": null,
+      "text": {
+        "no": "...",
+        "en": "..."
+      },
+      "durationSeconds": 4.0
+    },
+    {
+      "type": "audio_and_text",
+      "stepId": "patrol_passes",
+      "audio_no": null,
+      "audio_en": null,
+      "text": {
+        "no": "De fortsetter forbi. Vi er klare. Konvoien er 200 meter unna. Johansen venter på ditt signal. Når du sender 'GO', tennes lunten. Send: G O",
+        "en": "They continue past. We're clear. The convoy is 200 meters away. Johansen is waiting for your signal. When you send 'GO', the fuse is lit. Send: G O"
+      },
+      "durationSeconds": 10.0
+    },
+    {
+      "type": "morse_task",
+      "stepId": "send_go",
+      "targetCode": "--. ---",
+      "instructionText": {
+        "no": "Send GO-signal: G (dah dah dit) O (dah dah dah)",
+        "en": "Send GO signal: G (dah dah dit) O (dah dah dah)"
+      },
+      "riskIncrement": 20,
+      "allowedChars": [".", "-"],
+      "maxAttempts": 3,
+      "errorFeedback": {
+        "no": [
+          "Ikke riktig! Johansen venter! G: lang lang kort. O: lang lang lang.",
+          "Feil! Tid renner ut! G er dah dah dit, O er dah dah dah!"
+        ],
+        "en": [
+          "Incorrect! Johansen is waiting! G: long long short. O: long long long.",
+          "Wrong! Time is running out! G is dah dah dit, O is dah dah dah!"
+        ]
+      }
+    },
+    {
+      "type": "audio_and_text",
+      "stepId": "detonation",
+      "audio_no": null,
+      "audio_en": null,
+      "text": {
+        "no": "Signal sendt! Johansen tennes lunten og hopper i sjøen. Slepebåten driver mot konvoien. 10 sekunder... 5 sekunder... DETONASJON! Et massivt smell. Flammer over hele havnen!",
+        "en": "Signal sent! Johansen lights the fuse and jumps overboard. The tugboat drifts toward the convoy. 10 seconds... 5 seconds... DETONATION! A massive explosion. Flames across the entire harbor!"
+      },
+      "durationSeconds": 12.0
+    },
+    {
+      "type": "audio_and_text",
+      "stepId": "aftermath",
+      "audio_no": null,
+      "audio_en": null,
+      "text": {
+        "no": "To av lasteskipene er skadet. Tysk utstyr verdt millioner ligger på bunnen av fjorden. Johansen svømmer i land – han klarte det. En seier for motstanden.",
+        "en": "Two of the cargo ships are damaged. German equipment worth millions lies at the bottom of the fjord. Johansen swims ashore – he made it. A victory for the resistance."
+      },
+      "durationSeconds": 10.0
+    },
+    {
+      "type": "mission_complete",
+      "stepId": "complete",
+      "audio_no": null,
+      "audio_en": null,
+      "text": {
+        "no": "Oppdrag fullført. Sabotasjen var vellykket. Men tyskerne vil lete etter oss nå. Hold deg i skjul. Vi tar kontakt når det er trygt.",
+        "en": "Mission complete. The sabotage was successful. But the Germans will search for us now. Stay hidden. We'll contact you when it's safe."
+      },
+      "durationSeconds": 9.0
+    }
+  ],
+  "timingSettings": {
+    "emaAlpha": 0.3,
+    "errorTolerancePercent": 35,
+    "maxTaskErrorsBeforeCooldown": 3,
+    "cooldownDurationSeconds": 20
+  },
+  "feedback": {
+    "warning": {
+      "audio_no": null,
+      "audio_en": null,
+      "text": {
+        "no": "Advarsel! Peilebilen er aktiv i området. Send raskt og presist.",
+        "en": "Warning! Direction-finding van is active in the area. Transmit quickly and precisely."
+      }
+    },
+    "failure": {
+      "audio_no": null,
+      "audio_en": null,
+      "text": {
+        "no": "De har funnet oss! Kutt sending øyeblikkelig! Tyskerne kommer!",
+        "en": "They've found us! Cut transmission immediately! The Germans are coming!"
+      }
+    },
+    "recovery": {
+      "audio_no": null,
+      "audio_en": null,
+      "text": {
+        "no": "Situasjonen er under kontroll igjen. Fortsett operasjonen.",
+        "en": "Situation is under control again. Continue the operation."
+      }
+    }
+  }
+}

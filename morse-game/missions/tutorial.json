@@ -1,0 +1,146 @@
+{
+  "missionId": "tutorial",
+  "title": {
+    "no": "Opplæring: Morse-nøkkelen",
+    "en": "Tutorial: The Morse Key"
+  },
+  "description": {
+    "no": "Lær å bruke morse-nøkkelen. Kort press gir 'dit', langt press gir 'dah'.",
+    "en": "Learn to use the morse key. Short press gives 'dit', long press gives 'dah'."
+  },
+  "tags": ["opplæring", "tutorial"],
+  "audience": ["all"],
+  "modes": ["standard", "school"],
+  "backgroundLoop": null,
+  "estimatedBaseDurationSeconds": 180,
+  "transmissionSequence": [
+    {
+      "type": "audio_and_text",
+      "stepId": "welcome",
+      "audio_no": null,
+      "audio_en": null,
+      "text": {
+        "no": "Velkommen til den hemmelige radioen. Vi skal lære deg å sende morse. Dette er morse-nøkkelen – den eneste måten vi kan kommunisere trygt på.",
+        "en": "Welcome to the secret radio. We'll teach you to send morse. This is the morse key – the only way we can communicate safely."
+      },
+      "durationSeconds": 8.0
+    },
+    {
+      "type": "audio_and_text",
+      "stepId": "explain_short",
+      "audio_no": null,
+      "audio_en": null,
+      "text": {
+        "no": "Et KORT press på nøkkelen gir en kort tone – vi kaller det 'dit'. Prøv nå: trykk og slipp raskt tre ganger.",
+        "en": "A SHORT press on the key gives a short tone – we call it 'dit'. Try now: press and release quickly three times."
+      },
+      "durationSeconds": 8.0
+    },
+    {
+      "type": "morse_task",
+      "stepId": "practice_dit",
+      "targetCode": ". . .",
+      "instructionText": {
+        "no": "Send tre korte: dit dit dit",
+        "en": "Send three short: dit dit dit"
+      },
+      "riskIncrement": 0,
+      "allowedChars": [".", "-"],
+      "maxAttempts": 5,
+      "errorFeedback": {
+        "no": [
+          "Prøv å holde nøkkelen nede kortere. Rask og lett."
+        ],
+        "en": [
+          "Try holding the key down for less time. Quick and light."
+        ]
+      }
+    },
+    {
+      "type": "audio_and_text",
+      "stepId": "explain_long",
+      "audio_no": null,
+      "audio_en": null,
+      "text": {
+        "no": "Bra! Et LANGT press gir en lengre tone – vi kaller det 'dah'. Hold nøkkelen nede litt lengre. Prøv nå: send tre lange.",
+        "en": "Good! A LONG press gives a longer tone – we call it 'dah'. Hold the key down a bit longer. Try now: send three long."
+      },
+      "durationSeconds": 8.0
+    },
+    {
+      "type": "morse_task",
+      "stepId": "practice_dah",
+      "targetCode": "- - -",
+      "instructionText": {
+        "no": "Send tre lange: dah dah dah",
+        "en": "Send three long: dah dah dah"
+      },
+      "riskIncrement": 0,
+      "allowedChars": [".", "-"],
+      "maxAttempts": 5,
+      "errorFeedback": {
+        "no": [
+          "Hold nøkkelen nede litt lengre. Dah skal vare omtrent tre ganger så lenge som dit."
+        ],
+        "en": [
+          "Hold the key down a bit longer. Dah should last about three times as long as dit."
+        ]
+      }
+    },
+    {
+      "type": "audio_and_text",
+      "stepId": "explain_sos",
+      "audio_no": null,
+      "audio_en": null,
+      "text": {
+        "no": "Perfekt! Nå skal vi sende det mest kjente morse-signalet: SOS. Det er tre korte, tre lange, tre korte.",
+        "en": "Perfect! Now we'll send the most famous morse signal: SOS. That's three short, three long, three short."
+      },
+      "durationSeconds": 7.0
+    },
+    {
+      "type": "morse_task",
+      "stepId": "send_sos",
+      "targetCode": "... --- ...",
+      "instructionText": {
+        "no": "Send SOS: dit dit dit – dah dah dah – dit dit dit",
+        "en": "Send SOS: dit dit dit – dah dah dah – dit dit dit"
+      },
+      "riskIncrement": 0,
+      "allowedChars": [".", "-"],
+      "maxAttempts": 5,
+      "errorFeedback": {
+        "no": [
+          "Nesten! Husk mønsteret: tre korte, tre lange, tre korte.",
+          "Prøv igjen. Ta deg tid."
+        ],
+        "en": [
+          "Almost! Remember the pattern: three short, three long, three short.",
+          "Try again. Take your time."
+        ]
+      }
+    },
+    {
+      "type": "mission_complete",
+      "stepId": "complete",
+      "audio_no": null,
+      "audio_en": null,
+      "text": {
+        "no": "Utmerket! Du kan nå bruke morse-nøkkelen. Du er klar for oppdrag. Lykke til der ute.",
+        "en": "Excellent! You can now use the morse key. You're ready for missions. Good luck out there."
+      },
+      "durationSeconds": 6.0
+    }
+  ],
+  "timingSettings": {
+    "emaAlpha": 0.3,
+    "errorTolerancePercent": 40,
+    "maxTaskErrorsBeforeCooldown": 99,
+    "cooldownDurationSeconds": 0
+  },
+  "feedback": {
+    "warning": null,
+    "failure": null,
+    "recovery": null
+  }
+}

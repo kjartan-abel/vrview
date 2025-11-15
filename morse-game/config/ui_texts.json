@@ -1,0 +1,190 @@
+{
+  "fallbackLanguage": "no",
+  "supportedLanguages": ["no", "en"],
+  "strings": {
+    "menu.title": {
+      "no": "Velg oppdrag",
+      "en": "Select mission"
+    },
+    "menu.language": {
+      "no": "Språk",
+      "en": "Language"
+    },
+    "menu.mode.standard": {
+      "no": "Standard modus",
+      "en": "Standard mode"
+    },
+    "menu.mode.school": {
+      "no": "Skole modus",
+      "en": "School mode"
+    },
+    "mission.start": {
+      "no": "Start oppdrag",
+      "en": "Start mission"
+    },
+    "mission.freePlay": {
+      "no": "Fri sending (trening)",
+      "en": "Free play (training)"
+    },
+    "mission.completed": {
+      "no": "Oppdrag fullført",
+      "en": "Mission complete"
+    },
+    "mission.aborted": {
+      "no": "Oppdrag avbrutt",
+      "en": "Mission aborted"
+    },
+    "mission.paused": {
+      "no": "Oppdrag satt på pause",
+      "en": "Mission paused"
+    },
+    "mission.resume": {
+      "no": "Fortsett oppdrag",
+      "en": "Resume mission"
+    },
+    "mission.backToMenu": {
+      "no": "Tilbake til oppdragsliste",
+      "en": "Back to mission list"
+    },
+    "mission.estimatedTime": {
+      "no": "Estimert tid",
+      "en": "Estimated time"
+    },
+    "mission.typicalTime": {
+      "no": "Vanligvis {min}–{max} min",
+      "en": "Typically {min}–{max} min"
+    },
+    "mission.approxTime": {
+      "no": "Ca. {min} min",
+      "en": "Approx. {min} min"
+    },
+    "tutorial.title": {
+      "no": "Opplæring: Morse-nøkkelen",
+      "en": "Tutorial: The Morse Key"
+    },
+    "tutorial.welcome": {
+      "no": "Velkommen til den hemmelige radioen. La oss lære deg å sende morse.",
+      "en": "Welcome to the secret radio. Let's teach you to send morse."
+    },
+    "lockout.active": {
+      "no": "Linjen er midlertidig stengt. Prøv igjen senere.",
+      "en": "The line is temporarily closed. Try again later."
+    },
+    "lockout.timeRemaining": {
+      "no": "Vennligst vent {seconds} sekunder.",
+      "en": "Please wait {seconds} seconds."
+    },
+    "health.error": {
+      "no": "Kunne ikke starte spillet. Vennligst kontakt personalet.",
+      "en": "The game could not start. Please contact staff."
+    },
+    "health.checking": {
+      "no": "Sjekker system...",
+      "en": "Checking system..."
+    },
+    "ui.txLamp": {
+      "no": "SENDER",
+      "en": "TRANSMITTING"
+    },
+    "ui.dotLamp": {
+      "no": "KORT",
+      "en": "DOT"
+    },
+    "ui.dashLamp": {
+      "no": "LANG",
+      "en": "DASH"
+    },
+    "ui.vuMeter": {
+      "no": "Peilebil-risiko",
+      "en": "Direction-finding risk"
+    },
+    "ui.riskSafe": {
+      "no": "Trygt",
+      "en": "Safe"
+    },
+    "ui.riskWarning": {
+      "no": "Forsiktig",
+      "en": "Caution"
+    },
+    "ui.riskDanger": {
+      "no": "Fare",
+      "en": "Danger"
+    },
+    "freePlay.title": {
+      "no": "Fri trening",
+      "en": "Free training"
+    },
+    "freePlay.instructions": {
+      "no": "Øv på morse-sending. Dine meldinger vises nedenfor.",
+      "en": "Practice morse sending. Your messages appear below."
+    },
+    "freePlay.youSent": {
+      "no": "Du sendte:",
+      "en": "You sent:"
+    },
+    "freePlay.trySending": {
+      "no": "Prøv å sende:",
+      "en": "Try sending:"
+    },
+    "freePlay.clear": {
+      "no": "Tøm",
+      "en": "Clear"
+    },
+    "freePlay.suggestions": {
+      "no": ["SOS", "NORGE", "FRIHET", "HJELP"],
+      "en": ["SOS", "NORWAY", "FREEDOM", "HELP"]
+    },
+    "power.open": {
+      "no": "Åpne bilde / Slå på",
+      "en": "Open picture / Power on"
+    },
+    "power.close": {
+      "no": "Lukk bilde / Slå av",
+      "en": "Close picture / Power off"
+    },
+    "error.missionNotFound": {
+      "no": "Oppdraget ble ikke funnet.",
+      "en": "Mission not found."
+    },
+    "error.audioNotSupported": {
+      "no": "Lyd støttes ikke i denne nettleseren.",
+      "en": "Audio not supported in this browser."
+    },
+    "idle.message": {
+      "no": "Radioen er i dvalemodus. Åpne bildet for å fortsette.",
+      "en": "Radio is in idle mode. Open the picture to continue."
+    },
+    "session.firstTime": {
+      "no": "Første gang? Vi starter med opplæring.",
+      "en": "First time? We'll start with the tutorial."
+    },
+    "cooldown.active": {
+      "no": "Tyskerne leter etter oss. Hold helt stille.",
+      "en": "The Germans are searching for us. Stay completely silent."
+    },
+    "cooldown.remaining": {
+      "no": "Vent {seconds} sekunder...",
+      "en": "Wait {seconds} seconds..."
+    },
+    "morse.incorrect": {
+      "no": "Det var ikke helt riktig. Prøv igjen.",
+      "en": "That wasn't quite right. Try again."
+    },
+    "morse.almostCorrect": {
+      "no": "Nesten! Prøv en gang til.",
+      "en": "Almost! Try once more."
+    },
+    "morse.excellent": {
+      "no": "Utmerket! Fortsetter.",
+      "en": "Excellent! Continuing."
+    },
+    "web.pressKey": {
+      "no": "Hold inne morse-knappen for å sende",
+      "en": "Hold the morse button to transmit"
+    },
+    "web.releaseKey": {
+      "no": "Slipp for kort (dit) eller lang (dah)",
+      "en": "Release for short (dit) or long (dah)"
+    }
+  }
+}
